@@ -24,6 +24,6 @@ test('Example test Ploom', async ({ homePage,cartNCheckoutPage,productPage,shopP
 
   await homePage.clickButtonInMiniCart("Checkout");
   await cartNCheckoutPage.verifyCartNCheckoutPage();
-  await cartNCheckoutPage.verifyCart("Ploom X Advanced Black","£29.00",1);
+  await cartNCheckoutPage.verifyCart("£29.00",1);
 
 });

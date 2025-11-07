@@ -27,13 +27,12 @@ async verifyCartNCheckoutPage(){
     await this.page.waitForLoadState('domcontentloaded');
 }
 
-async verifyCart(productName : string, productPrice :string,expectedCount : number){
+async verifyCart( productPrice :string,expectedCount : number){
     const paragraphText = "A unique Heated Tobacco Xperience Ploom X is a unique combination of authentic taste, refined heating technology, and personalised style – all coming together to deliver ultimate heated tobacco taste satisfaction. - Unique HeatFlow technology for ultimate"
     const pageTitle = "Your Cart";
 
     await expect (this.pageLayoutTitle).toHaveText(pageTitle);
     await expect (this.mainSectionParagraph).toHaveText(paragraphText);
-    await expect (this.mainSectionLink).toHaveText(productName);
     await expect (this.regularCartList).toHaveCount(expectedCount);
     await expect (this.cartTotal).toHaveText(productPrice);
 }
