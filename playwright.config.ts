@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
-
+import dotenv from 'dotenv';
+import path, { dirname } from 'path';
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -7,6 +8,12 @@ import { defineConfig, devices } from '@playwright/test';
 // import dotenv from 'dotenv';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+// dotenv.config({
+//   path: `.env/.env.${process.env.ENV}`,
+// });
+
+dotenv.config({path:path.resolve(__dirname,'env','.env.uk')});
 
 /**
  * See https://playwright.dev/docs/test-configuration.

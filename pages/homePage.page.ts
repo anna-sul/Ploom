@@ -65,16 +65,14 @@ constructor (page : Page){
 }
 
 async goto(){
-  const expectTitle = 'Ploom UK: Buy Heated Tobacco Products, Devices and Kits';
-  await this.page.goto('https://www.ploom.co.uk/en');
-  await expect(this.page).toHaveTitle(expectTitle);
+  await this.page.goto(process.env.URL);
+  await expect(this.page).toHaveTitle(process.env.HOME_PAGE_TITLE);
   await this.page.waitForLoadState('domcontentloaded');
 }
 
 async acceptCookiesIfDisplayed(){
   if (this.oneTrustGroupContainer.isVisible){
-    const cookieTitle = 'But first, cookies';
-    await expect(this.oneTrustPolicyTitle).toContainText(cookieTitle);
+    await expect(this.oneTrustPolicyTitle).toContainText(process.env.COOKIE_TITLE);
     await expect(this.editSettingsButton).toBeVisible();
     await expect(this.rejectAllButton).toBeVisible();
     await expect(this.gotItButton).toBeVisible();
@@ -130,12 +128,11 @@ async clickHomePageHeaderOption(option){
 }
 
 async verifyCartIsEmpty(){
-    const emptyCart = 'There are no products in your cart at the moment.';
     await this.page.waitForLoadState('domcontentloaded');
     await this.miniCartContent.waitFor();
 
     await expect(this.miniCartContent).toBeVisible();
-    await expect(this.emptyCartContainer).toContainText(emptyCart);
+    await expect(this.emptyCartContainer).toContainText(process.env.EMPTY_CART_TEXT);
     this.clickButtonInMiniCart("Close");
 }
 

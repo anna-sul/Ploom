@@ -17,12 +17,10 @@ constructor (page : Page){
 }
 
 async verifyProductDetailsPloomXAdvancedBlack(){
-    const productName = 'Ploom X Advanced Black';
-    const productPrice = '£29.00';
 
-    await expect(this.productDetailsHeading).toContainText(productName);
+    await expect(this.productDetailsHeading).toContainText(process.env.PRODUCT_PAGE_PLOOM_X_ADVANCED_NAME);
     await expect(this.carouselGalleryImage0).toBeVisible();
-    await expect(this.finalPrice).toContainText(productPrice);
+    await expect(this.finalPrice).toContainText(process.env.PRODUCT_PAGE_PLOOM_X_ADVANCED_PRICE);
     await expect(this.pdpAddToProduct).toBeVisible();
 }
 
@@ -33,7 +31,7 @@ async addPloomXAdvancedBlackToTheBasket(){
 }
 
 async verifyProductPage(){
-    await expect(this.page).toHaveURL('https://www.ploom.co.uk/en/shop/products/devices/ploom-x-advanced');
+    await expect(this.page).toHaveURL(process.env.PRODUCT_PAGE_URL_PLOOM_X_ADVANCED);
     await this.page.waitForLoadState('domcontentloaded');
 }
 }

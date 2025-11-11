@@ -23,7 +23,7 @@ async choooseProduct (){
 }
 
 async verifyShopPage(){
-    await expect(this.page).toHaveURL('https://www.ploom.co.uk/en/shop');
+    await expect(this.page).toHaveURL(process.env.SHOP_PAGE_URL);
     await this.page.waitForLoadState('domcontentloaded');
 }
 
