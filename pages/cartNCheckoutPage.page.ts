@@ -5,6 +5,7 @@ export class CartNCheckoutPage{
     
 readonly page : Page;
 readonly pageLayoutTitle :Locator;
+readonly regularCartPage : Locator;
 readonly mainSectionParagraph : Locator;
 readonly mainSectionLink : Locator;
 
@@ -12,6 +13,8 @@ readonly regularCartList :Locator;
 readonly bundleItemName:Locator;
 readonly cartTotal :Locator;
 readonly productBundlesSingleStick:Locator;
+readonly cartPageHeaderTitle :  Locator;
+
 
 constructor (page : Page){
     this.page = page;
@@ -20,6 +23,8 @@ constructor (page : Page){
     this.mainSectionLink = page.getByTestId('main-section').locator('a').first();
     this.regularCartList = page.getByTestId('regular-cart-list');
     this.cartTotal = page.getByTestId('cartTotal');
+    this.regularCartPage = page.getByTestId('regular-cart-page');
+    this.cartPageHeaderTitle = page.getByTestId('cart-page-header-title');
 }
 
 async verifyCartNCheckoutPage(){
@@ -29,8 +34,15 @@ async verifyCartNCheckoutPage(){
 
 async verifyCart( productPrice :string,expectedCount : number){
 
-    await this.pageLayoutTitle.waitFor();
-    await expect (this.pageLayoutTitle).toHaveText(process.env.CART_N_CHECKOUT_PAGE_TITLE);
+    if (process.env.url === 'https://www.ploom.pl/pl'){
+        await this.regularCartPage.waitFor();
+        await expect (this.cartPageHeaderTitle).toHaveText(process.env.CART_N_CHECKOUT_PAGE_TITLE);
+    }
+    else {
+        await this.pageLayoutTitle.waitFor();
+        await expect (this.pageLayoutTitle).toHaveText(process.env.CART_N_CHECKOUT_PAGE_TITLE);
+    }
+    await this.page.waitForLoadState('domcontentloaded');
     await this.regularCartList.waitFor();
     await expect (this.mainSectionParagraph).toHaveText(process.env.CART_N_CHECKOUT_PARAGRAPH_TEXT);
     await expect (this.regularCartList).toHaveCount(expectedCount);

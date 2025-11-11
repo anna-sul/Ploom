@@ -13,7 +13,7 @@ import path, { dirname } from 'path';
 //   path: `.env/.env.${process.env.ENV}`,
 // });
 
-dotenv.config({path:path.resolve(__dirname,'env','.env.uk')});
+dotenv.config({path:path.resolve(__dirname,'env','.env.pl')});
 
 /**
  * See https://playwright.dev/docs/test-configuration.

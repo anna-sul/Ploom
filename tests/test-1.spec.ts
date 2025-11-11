@@ -19,11 +19,10 @@ test('Example test Ploom', async ({ homePage,cartNCheckoutPage,productPage,shopP
   await productPage.addPloomXAdvancedBlackToTheBasket();
 
   await homePage.openMiniCart()
-  await homePage.verifyItemAddedToTheCart("Ploom X Advanced Black","£29.00");
+  await homePage.verifyItemAddedToTheCart(process.env.PRODUCT_PAGE_PLOOM_X_ADVANCED_NAME,process.env.PRODUCT_PAGE_PLOOM_X_ADVANCED_PRICE);
   await homePage.verifyMiniCartCount(1);
 
   await homePage.clickButtonInMiniCart("Checkout");
   await cartNCheckoutPage.verifyCartNCheckoutPage();
-  await cartNCheckoutPage.verifyCart("£29.00",1);
-
+  await cartNCheckoutPage.verifyCart(process.env.PRODUCT_PAGE_PLOOM_X_ADVANCED_PRICE,1);
 });

@@ -5,6 +5,7 @@ export class HomePage{
 readonly page : Page;
 //cookies
 readonly oneTrustPolicyTitle :Locator;
+readonly onetrustPolicyText : Locator;
 readonly editSettingsButton : Locator;
 readonly rejectAllButton : Locator;
 readonly gotItButton : Locator;
@@ -20,9 +21,12 @@ readonly ploomClub : Locator;
 readonly subscription : Locator;
 readonly blog : Locator;
 readonly flavourFinder : Locator;
+readonly specialOffers :Locator;
+readonly support : Locator;
 readonly headerLoginButton: Locator;
 readonly cartIcon : Locator;
 readonly headerStoreLocatorButton : Locator;
+readonly search :Locator;
 //mini cart
 readonly miniCartContent :Locator;
 readonly emptyCartContainer :Locator;
@@ -36,24 +40,28 @@ constructor (page : Page){
     this.page = page;
     //cookies
     this.oneTrustPolicyTitle = page.locator('#onetrust-policy-title');
-    this.editSettingsButton = page.getByRole('button', { name: 'EDIT SETTINGS' });
-    this.rejectAllButton = page.getByRole('button', { name: 'Reject All' });
-    this.gotItButton = page.getByRole('button', { name: 'GOT IT' });
-    this.oneTrustGroupContainer = page.getByRole('button', { name: 'GOT IT' });
+    this.onetrustPolicyText = page.locator("[id='onetrust-policy-text']");
+    this.editSettingsButton = page.getByRole('button', { name: process.env.COOKIE_BUTTON_EDIT_SETTINGS });
+    this.rejectAllButton = page.getByRole('button', { name: process.env.COOKIE_BUTTON_REJECT_ALL});
+    this.gotItButton = page.getByRole('button', { name: process.env.COOKIE_BUTTON_GOT_IT });
+    this.oneTrustGroupContainer = page.getByRole('button', { name: process.env.AGE_VERIFICATION_CONFIRM});
     //age verification
     this.softAgeVerificationDialog = page.getByTestId('soft-age-verification-dialog').getByRole('img', { name: 'logo' });
     this.confirmButton = page.getByTestId('confirm-button');
     this.leaveButton = page.getByTestId('leave-button');
     //header
-    this.shop = page.getByTestId('header').getByRole('link', { name: 'Shop' });
-    this.aboutPloom = page.getByTestId('header').getByRole('link', { name: 'About Ploom' });
-    this.ploomClub = page.getByTestId('header').getByRole('link', { name: 'Ploom Club' });
-    this.subscription = page.getByTestId('header').getByRole('link', { name: 'Subscription' });
-    this.blog = page.getByTestId('header').getByRole('link', { name: 'Blog' });
-    this.flavourFinder = page.getByTestId('header').getByRole('link', { name: 'Flavour Finder' });
+    this.shop = page.getByTestId('header').getByRole('link', { name:process.env.HEADER_SHOP  });
+    this.aboutPloom = page.getByTestId('header').getByRole('link', { name:process.env.HEADER_ABOUT_PLOOM  });
+    this.ploomClub = page.getByTestId('header').getByRole('link', { name: process.env.HEADER_PLOOM_CLUB });
+    this.subscription = page.getByTestId('header').getByRole('link', { name: process.env.HEADER_SUBSCRIPTION });
+    this.blog = page.getByTestId('header').getByRole('link', { name:process.env.HEADER_BLOG  });
+    this.flavourFinder = page.getByTestId('header').getByRole('link', { name:process.env.HEADER_FLAVOUR_FINDER  });
+    this.specialOffers = page.getByTestId('header').getByRole('link', { name:process.env.HEADER_SPECIAL_OFFERS });
+    this.support = page.getByTestId('header').getByRole('link', { name:process.env.HEADER_SUPPORT });
     this.headerLoginButton = page.getByTestId('header').getByTestId('headerLoginButton');
     this.cartIcon =page.getByTestId('header').getByTestId('cartIcon');
     this.headerStoreLocatorButton = page.getByTestId('headerStoreLocatorButton');
+    this.search = page.getByTestId('search');
     //mini cart
     this.miniCartContent = page.getByTestId('mini-cart-header');
     this.emptyCartContainer = page.getByTestId('emptyCartContainer');
@@ -61,7 +69,7 @@ constructor (page : Page){
     this.miniCartCheckoutButton =  page.getByTestId('miniCartCheckoutButton');
     this.miniCartSubtotal = page.getByTestId('miniCartSubtotal');
     this.miniCartListItem = page.getByTestId('mini-cart-list').getByTestId('item');
-    this.miniCartItems = page.getByText('1 Item');
+    this.miniCartItems = page.getByText(process.env.MINI_CART_ITEMS_1_ITEM);
 }
 
 async goto(){
@@ -72,7 +80,13 @@ async goto(){
 
 async acceptCookiesIfDisplayed(){
   if (this.oneTrustGroupContainer.isVisible){
-    await expect(this.oneTrustPolicyTitle).toContainText(process.env.COOKIE_TITLE);
+    if(process.env.URL ==='https://www.ploom.pl/pl'){ 
+      await expect(this.onetrustPolicyText).toContainText(process.env.COOKIE_TEXT);
+    }
+    else {
+      await expect(this.oneTrustPolicyTitle).toContainText(process.env.COOKIE_TITLE);
+    }
+    
     await expect(this.editSettingsButton).toBeVisible();
     await expect(this.rejectAllButton).toBeVisible();
     await expect(this.gotItButton).toBeVisible();
@@ -106,13 +120,24 @@ async verifyHomePageHeader(){
   await expect(this.shop).toBeVisible();
   await expect(this.aboutPloom).toBeVisible();
   await expect(this.ploomClub).toBeVisible();
-  await expect(this.subscription).toBeVisible();
-  await expect(this.blog).toBeVisible();
-  await expect(this.flavourFinder).toBeVisible();
+
+switch (process.env.URL){
+  case 'https://www.ploom.co.uk/en':
+    await expect(this.subscription).toBeVisible();
+    await expect(this.blog).toBeVisible();
+    await expect(this.flavourFinder).toBeVisible();
+    break;
+  case 'https://www.ploom.pl/pl':
+    await expect(this.specialOffers).toBeVisible();
+    await expect(this.support).toBeVisible();
+    await expect(this.search).toBeVisible();
+}
+  //right side icons
   await expect(this.headerLoginButton).toBeVisible();
   await expect(this.cartIcon).toBeVisible();
   await expect(this.headerStoreLocatorButton).toBeVisible();
 }
+
 
 async clickHomePageHeaderOption(option){
     switch (option){

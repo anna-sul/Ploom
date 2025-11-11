@@ -10,10 +10,10 @@ readonly closeShopMenu : Locator;
     
 constructor (page : Page){
     this.page = page;
-    this.deviceButton =  page.getByRole('img', { name: 'Device' });
-    this.ploomXAdvanced = page.locator("[data-sku='ploom-x-advanced']");
-    this.shopTeasers = page.getByTestId('ShopTeasers');
-    this.closeShopMenu = page.getByRole('listitem').getByTestId('CloseShopMenu').first();
+    this.deviceButton =  page.getByRole('img', { name:process.env.SHOP_DEVICE,exact: true });
+    this.ploomXAdvanced = page.locator("[data-sku='"+process.env.SHOP_DATA_SKU_PLOOM_X+"']");
+    this.shopTeasers = page.getByTestId('ShopTeasers').first();
+    this.closeShopMenu =page.getByRole('listitem').filter({ hasText: process.env.SHOP_CLOSE_MENU_TEXT }).getByTestId('CloseShopMenu');
 }
 
 async choooseProduct (){
@@ -29,7 +29,7 @@ async verifyShopPage(){
 
 async closeMenuIfVisible(){
     if (this.shopTeasers.isVisible){
-         await this.closeShopMenu.click();
+        await this.closeShopMenu.click();
     }
     else {
         await expect (this.deviceButton).toBeVisible();
